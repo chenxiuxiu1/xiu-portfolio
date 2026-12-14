@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>秀秀的作品集 · Xiu Chen</title>
+<meta name="description" content="秀秀的个人主页，地球之旅、理财大师。">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fdfcf8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='84' font-size='95' fill='%23234ff5'%3E%E2%9C%BF%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="home">
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+<symbol id="grid" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><rect x="2" y="2" width="8.4" height="8.4" rx="1.6"/><rect x="13.6" y="2" width="8.4" height="8.4" rx="1.6"/><rect x="2" y="13.6" width="8.4" height="8.4" rx="1.6"/><rect x="13.6" y="13.6" width="8.4" height="8.4" rx="1.6"/></g></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path stroke-width="2.1" d="M3 5h1M9 5h12M3 12h1M9 12h12M3 19h1M9 19h12"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M14 9a5 5 0 0 0-7 0l-4 4a5 5 0 0 0 7 7l2-2M10 15a5 5 0 0 0 7 0l4-4a5 5 0 0 0-7-7l-2 2"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.7"/><ellipse cx="12" cy="12" rx="4" ry="9.7"/><path d="M2.3 12h19.4"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="m3 16 13-13 5 5L8 21H3zM13 6l5 5"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 6v6l4 2.5"/></symbol>
+<symbol id="sky" viewBox="0 0 24 24"><path d="M4 20a3.5 3.5 0 1 1 .8-6.9 5.5 5.5 0 0 1 10.8 1.1A3 3 0 1 1 17 20ZM10.4 8.4a5.2 5.2 0 1 1 8 5.3M15.5 1v1.5m6 1.2-1.1 1M23 9h-1.4M9 3l1.2 1.2"/></symbol>
+<symbol id="flower" viewBox="0 0 60 60">
+<g fill="currentColor"><circle cx="30" cy="14" r="13"/><circle cx="46" cy="26" r="13"/><circle cx="40" cy="45" r="13"/><circle cx="20" cy="45" r="13"/><circle cx="14" cy="26" r="13"/></g>
+<circle cx="30" cy="31" r="13" fill="#fffdf7"/>
+<g fill="#171717"><ellipse cx="25.7" cy="28.3" rx="1.65" ry="2.45"/><ellipse cx="34.3" cy="28.3" rx="1.65" ry="2.45"/></g>
+<path d="M23.8 34q6 8 12.4 0" fill="none" stroke="#171717" stroke-width="2.1" stroke-linecap="round"/>
+</symbol></svg>
+<header class="wrap"><a class="brand" href="#home"><svg aria-hidden="true"><use href="#flower"/></svg>Xiu Chen</a>
+<nav><a href="#works" data-i="work">作品</a><button data-go="about" data-i="about">关于我</button><button id="language"><svg class="ico"><use href="#globe"/></svg><span>EN</span></button></nav></header>
+<main class="wrap">
+<section class="hero">
+<div class="hello">
+<h1><span data-i="greeting">嗨，我是</span><span class="name"><span data-i="name">秀秀</span><svg viewBox="0 0 160 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14Q56 -3 155 9M49 15Q99 5 143 13" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="4"/></svg></span><svg class="rays" viewBox="0 0 51 50" aria-hidden="true"><path d="M8 25 13 5M20 31 37 14M26 43 47 38" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg></h1>
+<p id="welcome"></p>
+<div class="today">
+<time id="localTime"><svg class="ico" aria-hidden="true"><use href="#clock"/></svg><span id="day"></span><b id="hour"></b></time>
+<button id="weather" aria-haspopup="dialog"><svg class="ico" aria-hidden="true"><use href="#sky"/></svg><span></span></button>
+</div>
+</div>
+<img id="desk" alt="" fetchpriority="high">
+</section>
+<section id="works" aria-labelledby="workTitle">
+<div class="sectionTitle"><h2 id="workTitle"><svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="m16 3 7 34M3 24l34-9M5 11l29 18M11 34 29 5" stroke="currentColor" stroke-width="5.2" stroke-linecap="round"/></svg><span data-i="heading"></span></h2>
+<div class="view"><button data-go="grid"><svg class="ico"><use href="#grid"/></svg></button><button data-go="list"><svg class="ico"><use href="#list"/></svg></button></div>
+</div>
+<div id="gallery"></div></section>
+</main>
+<footer class="wrap"><span>© 2026 Xiu Chen</span><button id="manage" data-go="manage"><svg class="ico"><use href="#edit"/></svg><span data-i="manage"></span></button><a href="#home" data-i="back"></a></footer>
+<dialog id="panel" aria-labelledby="panelTitle"><div class="shell">
+<button class="round" id="closeBtn"><svg class="ico"><use href="#close"/></svg></button>
+<div id="content"></div></div></dialog>
+<div id="toast" role="status"></div>
+<script type="application/json" id="portfolio-data">{"version":"xiu-04","works":[{"title":"地球之旅","url":"http://113.31.103.136/archive/?place=g6&era=5&year=-2000","cover":"coast"},{"title":"理财大师","url":"http://113.31.103.136/h5/#/pages/overview/index","cover":"town"}]}</script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.log
+
+# 依赖
+node_modules/
+
+# 托管平台配置，不随源码分发
+.openai/
