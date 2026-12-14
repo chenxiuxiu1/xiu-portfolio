@@ -8,9 +8,13 @@
 
 问候、星期、日期和时钟使用访客设备的本地时间。点「看看天气」选择或搜索城市，面板里显示实况温度、体感、当日高低温、降水概率、湿度、风速与更新时间。
 
-首访没有手动选过城市时，页面会直接按网络出口地址推测所在地并显示天气：先问 [ipwho.is](https://ipwho.is/)，失败再用 [ipinfo.io](https://ipinfo.io/)，拿到经纬度后用 [BigDataCloud](https://www.bigdatacloud.net/) 反查中文城市名（去「市/都」等后缀）。推测结果缓存 7 天，城市本身不写入「手动选择」的存储。全程不申请定位权限，也不需要 HTTPS 的 `navigator.geolocation`。面板里会注明「城市是按网络大致判断的」，并在选中「清除城市」后写入 `xiu-weather-off`，以后不再自动推测。
+首访没有手动选过城市时，页面会直接按网络出口地址推测所在地并显示天气：先问 [ipwho.is](https://ipwho.is/)，失败再用 [ipinfo.io](https://ipinfo.io/)，拿到经纬度后用 [BigDataCloud](https://www.bigdatacloud.net/) 反查中文城市名（去「市/都」等后缀）。推测结果只缓存 2 小时，开关代理后能较快纠正；城市本身不写入「手动选择」的存储。全程不申请定位权限，也不需要 HTTPS 的 `navigator.geolocation`。
 
-注意：IP 定位跟着网络出口走，用了代理/VPN 时可能显示节点所在城市，这是这种方案固有的偏差。把 `src/app.js` 里的 `const autoLocate=true` 改成 `false` 即可完全回到手动选城市。
+**境外出口不采信**：如果设备时区是北京时间（Asia/Shanghai 等），而 IP 定位给出的国家不是 CN，页面不显示这个城市，改为提示「网络出口在境外，可能还开着代理」，按钮变成「选择城市」，并把杭州排在城市列表第一位。用户仍可点面板里的「按网络重新定位」主动采用当前网络结果。这样避免开着代理时在杭州看到东京的天气。
+
+面板里注明「城市是按网络出口大致判断的」，选中「清除城市」后写入 `xiu-weather-off`，以后不再自动推测。
+
+注意：IP 定位跟着网络出口走，用了代理/VPN 时一定偏离实际位置，这也是上面那道校验存在的原因。把 `src/app.js` 里的 `const autoLocate=true` 改成 `false` 即可完全回到手动选城市。
 
 天气与城市搜索由 [Open-Meteo](https://open-meteo.com/) 提供，免费且无需 API Key。离线时仍可浏览作品集。
 
