@@ -28,9 +28,10 @@
 
 ## 修改源码
 
-- src/index.html 包含首页结构与 portfolio-data 中的初始作品「地球之旅」和「理财大师」。插画是独立设计的封面。
+- src/index.html 包含首页结构与 portfolio-data 中的初始作品「地球之旅」「理财大师」「岛屿来信」。插画是独立设计的封面。
 - src/app.js 包含中英文文案、作品列表和编辑逻辑。src/style.css 负责布局。
 - 在此目录运行 `node build.cjs` 即可重新生成 dist/index.html，无需安装第三方依赖。修改初始作品后可更新 portfolio-data 的 version，使浏览器改用新默认内容。
+- 升级 version 时会把新默认数据里新增的作品补进浏览器草稿，只补一次；用户之后删掉的作品不会被复活。
 
 ## 部署
 

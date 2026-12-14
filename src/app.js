@@ -8,14 +8,25 @@ const key='folio-'+config.version;
 const financeUrl='http://113.31.103.136/h5/#/pages/overview/index';
 // 旧数据里「理财大师」指向站点根，统一改到 H5 子路径；用户浏览器里的草稿也一并修正
 const fixLink=w=>(w&&w.title==='理财大师'&&/^https?:\/\/113\.31\.103\.136\/?$/.test(w.url||''))?{...w,url:financeUrl}:w;
+const mergedKey='folio-merged-'+config.version;
 let works=config.works.map(fixLink), en=false, rows=false;
 try{
   let draft=JSON.parse(localStorage.getItem(key));
-  if(!draft)for(const v of ['xiu-03','xiu-02']){
+  if(!draft)for(const v of ['xiu-04','xiu-03','xiu-02']){
     draft=JSON.parse(localStorage.getItem('folio-'+v)||'null');
     if(Array.isArray(draft))break
   }
-  if(Array.isArray(draft)&&draft.every(w=>typeof w.title==='string'&&valid(w.url)&&image(w.cover)))works=draft.map(fixLink);
+  if(Array.isArray(draft)&&draft.every(w=>typeof w.title==='string'&&valid(w.url)&&image(w.cover))){
+    works=draft.map(fixLink);
+    // 版本升级时把默认数据里新增的作品补进浏览器草稿，每次升级只补一次；用户之后删掉不会再复活
+    if(!localStorage.getItem(mergedKey)){
+      const have=new Set(works.map(w=>w.url));
+      let added=false;
+      for(const w of config.works)if(!have.has(w.url)){works.push(fixLink(w));added=true}
+      if(added)try{localStorage.setItem(key,JSON.stringify(works))}catch{}
+      try{localStorage.setItem(mergedKey,'1')}catch{}
+    }
+  }
   en=localStorage.getItem('xiu-lang')==='en';
 }catch{}
 const t=(cn,english)=>en?english:cn;
